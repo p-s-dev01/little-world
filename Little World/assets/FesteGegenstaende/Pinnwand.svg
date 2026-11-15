@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="224" viewBox="0 0 256 224" shape-rendering="crispEdges">
+<!-- Outer ornate frame -->
+<path fill="#1a1013" d="M12 12h232v200H12z"/><path fill="#68442e" d="M16 16h224v192H16z"/><path fill="#281a1b" d="M23 23h210v178H23z"/><path fill="#9a6b3b" d="M19 19h218v4H19zM19 19h4v186h-4z"/><path fill="#432a25" d="M233 22h4v184H19v-5h214z"/>
+<!-- Cork surface -->
+<path fill="#846143" d="M30 30h196v164H30z"/><path fill="#76563e" d="M35 36h185v153H35z"/>
+<g fill="#9b7552"><path d="M42 49h8v3h-8zM180 44h7v3h-7zM66 170h6v3h-6zM194 174h10v3h-10zM109 67h7v2h-7zM159 145h5v3h-5zM38 112h6v2h-6z"/></g>
+<g fill="#503a31"><path d="M84 44h4v2h-4zM206 111h6v2h-6zM58 154h4v3h-4zM123 182h6v2h-6z"/></g>
+<!-- Papers -->
+<path fill="#3b2a28" d="M49 55h67v82H49z"/><path fill="#c8b18a" d="M46 51h67v82H46z"/><path fill="#e3d2ac" d="M50 55h59v73H50z"/>
+<path fill="#866d54" d="M58 72h37v3H58zM58 82h44v3H58zM58 92h29v3H58zM58 111h39v3H58z"/>
+<path fill="#9c7236" d="M78 53h6v6h-6z"/><path fill="#f0cf7d" d="M79 54h4v4h-4z"/>
+<!-- Small second paper -->
+<path fill="#3a2925" d="M146 64h62v65h-62z"/><path fill="#d6bd92" d="M142 60h62v65h-62z"/><path fill="#e8d6b2" d="M147 65h52v55h-52z"/><path fill="#8e765b" d="M155 77h33v3h-33zM155 86h36v3h-36zM155 95h24v3h-24z"/>
+<!-- Gilded coin greed hint -->
+<path fill="#6a401f" d="M169 102h16v4h4v13h-4v4h-16v-4h-4v-13h4z"/><path fill="#e5b958" d="M171 104h12v3h3v10h-3v3h-12v-3h-3v-10h3z"/><path fill="#8d5b29" d="M175 108h5v3h-3v5h-3v-4h1z"/>
+<path fill="#b33b42" d="M171 61h6v6h-6z"/>
+<!-- Wax seal & ribbon -->
+<path fill="#5c252d" d="M117 143h13v5h5v12h-5v5h-13v-5h-5v-12h5z"/><path fill="#b24b4c" d="M119 146h10v3h3v9h-3v4h-10v-4h-4v-9h4z"/><path fill="#d78c67" d="M122 150h5v3h-5z"/>
+<path fill="#9c3546" d="M124 162h5v18l-5-5-5 5v-18z"/>
+<!-- Old key -->
+<path fill="#3b281c" d="M195 142h12v4h4v12h-4v4h-7v18h-5v-8h-4v-4h4v-6h-4v-4h-4v-12h4z"/><path fill="#b58b4c" d="M196 144h9v3h4v9h-4v4h-6v17h-3v-8h-4v-2h4v-8h-4v-3h-3v-9h3z"/><path fill="#725137" d="M196 149h7v7h-7z"/>
+<!-- Dried sprig -->
+<path fill="#5b4b35" d="M84 148h3v32h-3zM84 158h-10v3h10zM87 164h12v3H87zM82 171H70v3h12z"/><path fill="#a18b5d" d="M69 155h8v5h-8zM96 160h7v6h-7zM66 168h8v6h-8zM83 144h6v7h-6z"/>
+<!-- Corner flourishes -->
+<g fill="#bd8c4e"><path d="M12 12h19v5H17v14h-5zM225 12h19v19h-5V17h-14zM12 193h5v14h14v5H12zM239 193h5v19h-19v-5h14z"/></g>
+<!-- Fairy light string draped over the board -->
+<path d="M8 31h18v4h17v8h22v8h26v5h30v-4h28v-9h26v-6h27v-6h24v-3h23" fill="none" stroke="#211b1a" stroke-width="3"/>
+<path d="M8 29h18v4h17v8h22v8h26v5h30v-4h28v-9h26v-6h27v-6h24v-3h23" fill="none" stroke="#b08c54" stroke-width="2"/>
+<!-- Warm tiny fairy bulbs with blocky halo -->
+<g>
+<g transform="translate(26 34)"><path fill="#c58d46" opacity=".35" d="M-6 0h12v10H-6z"/><path fill="#fff0b8" d="M-2 2h5v6h-5z"/><path fill="#fffbe1" d="M-1 3h3v3h-3z"/></g>
+<g transform="translate(65 48)"><path fill="#c58d46" opacity=".35" d="M-6 0h12v10H-6z"/><path fill="#ffe4a1" d="M-2 2h5v6h-5z"/><path fill="#fff8d9" d="M-1 3h3v3h-3z"/></g>
+<g transform="translate(120 53)"><path fill="#c58d46" opacity=".35" d="M-6 0h12v10H-6z"/><path fill="#ffdf96" d="M-2 2h5v6h-5z"/><path fill="#fff8d9" d="M-1 3h3v3h-3z"/></g>
+<g transform="translate(175 38)"><path fill="#c58d46" opacity=".35" d="M-6 0h12v10H-6z"/><path fill="#ffedb4" d="M-2 2h5v6h-5z"/><path fill="#fffbe4" d="M-1 3h3v3h-3z"/></g>
+<g transform="translate(224 28)"><path fill="#c58d46" opacity=".35" d="M-6 0h12v10H-6z"/><path fill="#ffdf96" d="M-2 2h5v6h-5z"/><path fill="#fff8d9" d="M-1 3h3v3h-3z"/></g>
+</g>
+</svg>

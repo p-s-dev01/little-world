@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="132" viewBox="0 0 160 132" shape-rendering="crispEdges">
+<!-- four short carved legs, pixel aligned -->
+<path fill="#130d11" d="M34 66h20v44H43v13H29v-12h5zM106 66h20v45h5v12h-17v-12h-8z"/>
+<path fill="#39221e" d="M39 75h11v31h-5v13h-10v-12h4zM111 75h11v31h5v13h-10v-13h-6z"/>
+<path fill="#805037" d="M42 82h3v17h-3zM116 82h3v17h-3z"/>
+<path fill="#1b1116" d="M47 71h18v29H52v13H40v-13h7zM96 71h18v29h6v13h-13v-13H96z"/>
+<path fill="#583026" d="M52 78h9v21h-5v9h-8v-8h4zM100 78h9v21h5v9h-9v-9h-5z"/>
+<path fill="#aa7646" d="M55 82h3v12h-3zM103 82h3v12h-3z"/>
+<!-- underside and thick rim -->
+<path fill="#100b0f" d="M24 46h112v10h12v20h-8v10h-20v8H40v-8H20V76h-8V56h12z"/>
+<path fill="#3b211e" d="M20 54h120v17h-8v11h-18v7H45v-7H27V71h-7z"/>
+<path fill="#8d5836" d="M18 56h8v15h8v10h18v5h58v-5h17V71h9V56h7v17h-9v12h-18v7H45v-7H27V73h-9z"/>
+<path fill="#c39552" d="M27 75h6v5h-6zM41 84h7v4h-7zM59 88h7v3h-7zM76 89h7v3h-7zM94 87h7v4h-7zM115 81h7v5h-7zM131 72h5v5h-5z"/>
+<!-- upholstered cushion round in top down view -->
+<path fill="#0e0a0e" d="M52 5h56v5h17v7h12v9h10v10h8v20h-8v9h-12v8h-18v7H43v-7H25v-8H13v-9H5V36h8V26h10v-9h12v-7h17z"/>
+<path fill="#6b422d" d="M52 8h56v5h17v7h12v9h10v10h5v15h-8v9h-12v8h-18v7H45v-7H27v-8H15v-9H8V39h8V29h10v-9h12v-7h14z"/>
+<path fill="#d0a55c" d="M54 12h52v5h17v7h11v9h9v8h4v12h-7v8h-12v8h-17v5H47v-5H30v-8H18v-8h-7V41h5v-8h9v-9h12v-7h17z"/>
+<path fill="#3b0e20" d="M54 17h52v5h15v7h11v9h8v15h-9v8h-13v7h-15v4H57v-4H42v-7H29v-8h-9V38h8v-9h11v-7h15z"/>
+<path fill="#6d1a35" d="M56 22h48v5h15v7h10v8h6v10h-9v7h-13v6H99v4H61v-4H47v-6H34v-7h-9V42h7v-8h10v-7h14z"/>
+<path fill="#8d2945" d="M59 27h42v5h14v7h10v13h-11v7H98v5H63v-5H48v-7H37V40h11v-8h11z"/>
+<path fill="#a04457" d="M60 31h35v4h-35zM48 40h7v11h-7zM57 36h5v5h-5zM65 55h33v4H65z"/>
+<path fill="#4c1028" d="M109 37h7v7h-7zM103 48h16v7h-16zM56 55h7v5h-7z"/>
+<!-- little aged gold studs along curved rim -->
+<path fill="#e0b977" d="M38 22h4v4h-4zM57 15h4v4h-4zM78 13h4v4h-4zM101 16h4v4h-4zM121 25h4v4h-4zM136 40h4v4h-4zM131 57h4v4h-4zM111 68h4v4h-4zM81 73h4v4h-4zM51 69h4v4h-4zM27 55h4v4h-4zM18 40h4v4h-4z"/>
+</svg>
