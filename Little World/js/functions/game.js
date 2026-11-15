@@ -311,6 +311,7 @@ return Ziffer
 
 function NTCodePruefen() {
 	if (NTZiffer1 === 8 && NTZiffer2 === 9 && NTZiffer3 === 4 && NTZiffer4 === 6 ) {
+		NTDoppelterBoden.style.display = "none";
 		NTGeheimfachOffen.style.display = "block";
      // console.log("Code richtig");
 }
