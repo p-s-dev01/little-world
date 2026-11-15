@@ -1,0 +1,128 @@
+@font-face {
+	font-family: 'VT323';
+	src: url('../VT323-Regular.ttf');
+	font-style: normal;
+	font-weight: normal;
+}
+h1 {color: #d90429; font-size: clamp(50px, 11vw, 80px); text-align: center; font-family: "VT323", monospace ; margin-top: 0;margin-bottom: 3%;text-shadow: 3px 3px 0px #9b0000;} 
+
+p {color: #00b4d8; font-size: 20px;text-align: center;border: 3px solid #03045e;padding: 10px; margin-left: 15%; margin-right: 15%;} 
+
+body{background-color: #010012;font-family: VT323;}
+
+button {color: #03045e; background-color: #9b0000; font-family: VT323;border-color: #d90429; font-size: 40px; font-weight: 800; display: block; margin-left: auto; margin-right: auto; margin-top: 5%; padding: 2px 3px;}
+
+#Startbildschirm {aspect-ratio: 16 / 9; position: fixed; top: 50%; left: 50%; width: min(100vw, 177.78dvh); height: auto; max-height: 100dvh;transform: translate(-50%, -50%);display: flex; flex-direction: column; align-items: center;justify-content: center;}
+
+#ÜbergangStart { position: fixed;top: 0; left: 0;width: 100%; height: 100%; pointer-events: none; }
+
+#oben {position:absolute; top: 0; left: 0; width: 100%; height: 0;background-color: #270042; transition: height 2s steps(10);}
+
+#unten {position: absolute; bottom: 0; left: 0; width: 100%; height: 0; background-color: #270042; transition: height 2s steps(10)}
+
+#Raum1 { aspect-ratio: 16 / 9; position: fixed; top: 50%; left: 50%; width: min(100vw, 177.78dvh); height: auto; max-height: 100dvh; display: none; background-color: #302018;transform: translate(-50%, -50%); background-image: url("../assets/Boden/Boden_Schlafzimmer.svg");
+background-size: 100% 100%;
+background-repeat: no-repeat;}
+
+#Bett {width: 17%; height: 50%; position: absolute; bottom: 0; right: 15%;background-image: url("../assets/FesteGegenstaende/Bett.svg");background-size: 100% 100%;
+background-repeat: no-repeat;}
+
+#Textbox { position: absolute; bottom: 5%; background-color: rgba(26, 16, 30, 0.70); width: 75%; height: 10%; left: 10%; box-shadow: 0px 0px 0px 2px #6E527C, 0px 0px 0px 4px #34273F; display: none; color: #E8E2F0; font-size: clamp(25px 6px 40); padding: 3%; margin-left: auto; margin-right: auto; overflow-y: auto; z-index: 11;}
+
+#Nachttisch {width: 15%; height: 20%; position: absolute; bottom: 0; right: 0%; background-image: url("../assets/FesteGegenstaende/Nachttisch.svg");background-size: 100% 100%;
+}
+
+#SchubladeNachttisch {width: 100%; height: 20%; background-color: transparent; position: absolute; top: 0;}
+
+#NTInhalt { position: absolute;top: 10%; left: 15%;width: 70%; height: 80%; background-color: #493328; display: none;z-index: 10; box-shadow: 0px 0px 0px 5px #211610, 0px 0px 0px 9px #39271E; background-image: url("../assets/FesteGegenstaende/Nachttisch_Schublade.svg");background-size: 100% 100%;}
+
+#buttonNTzu {position: absolute;top: 0; right: 0; width: 8%; height: 8%; background-color: #9b0000;}
+
+#QuittungNT {position: absolute; top: 14%; left: 22%; width: 16%; height: 30%;}
+
+#AnhaengerNT {position: absolute; bottom: 25%; right: 27%; width: 8%; height: 15%;}
+
+#NTSchlaufe {position: absolute; bottom: 20%; right: 3%; width: 8%; height: 12%; display: none;}
+
+#BriefNT {position: absolute; top: 18%; right: 20%; width: 26%; height: 26%;}
+
+#BoxNT {position: absolute; bottom: 30%; left: 20%; width: 22%; height: 20%; }
+
+#BriefNTFenster { position: absolute;top: 10%; left: 30%;width: 40%; height: 80%; background-color: #F2E8CD; display: none;z-index: 12; box-shadow: 0px 0px 0px 5px #C9BA95;font-family: VT323;font-size: 10px; font-weight: 800; color: black; white-space: pre-line; }
+
+#QuittungNTFenster { position: absolute;top: 5%; left: 40%;width: 22%; height: 90%; background-color: lightgrey; display: none;z-index: 12; box-shadow: 0px 0px 0px 5px #C9BA95;font-family: VT323;font-size: 10px; font-weight: 800; color: grey; white-space: pre-line; }
+
+#AnhaengerNTFenster { position: absolute;top: 20%; left: 35%;width: 30%; height: 60%; background-color: black; display: none;z-index: 12;}
+
+#BoxNTInhalt { position: absolute;top: 20%; left: 40%;width: 30%; height: 60%; background-color: transparent; display: none; z-index: 12; }
+
+#AnhaengerNTFenster img { max-width: 100%; max-height: 100%; object-fit: contain;}
+
+#BoxNTInhalt img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+/*Lager Fenster style Bücherregal*/
+#LagerFenster {position: absolute;top: 15%; left: 15%;width: 70%; height: 70%; background-color: #493328; display: none;z-index: 10; box-shadow: 0px 0px 0px 5px #211610, 0px 0px 0px 9px #39271E}
+
+#LagerButtonzu {position: absolute;top: 0; right: 0; width: 8%; height: 8%; background-color: #9b0000;}
+
+#LagerButtonauf {position: absolute;top: 0.4%; left: 0.3%; width: 6%; height: 7%; background-color: #555238; box-shadow: 0px 0px 0px 1px #B8A475; z-index: 12;}
+
+#LagerInhalt img { max-width: 15%; max-height: 15%; object-fit: contain; }
+
+#Kleiderschrank {position: absolute;top: 0%; left: 39%;width: 22%; height: 46%; background-image: url("../assets/FesteGegenstaende/Kleiderschrank.svg");background-size: 100% 100%;
+}
+
+#KSchFenster {position: absolute;top: 15%; left: 15%;width: 70%; height: 70%; background-color: #493328; display: none;z-index: 10; box-shadow: 0px 0px 0px 5px #211610, 0px 0px 0px 9px #39271E;
+}
+
+#Schreibtisch {position: absolute;bottom: 12%; left: 0%;width: 30%; height: 38%; background-image: url("../assets/FesteGegenstaende/Schreibtisch.svg");background-size: 100% 100%;
+}
+
+#SchTSchublade {width: 19%; height: 15%; background-color: transparent; position: absolute; top: 50%; right: 10%;
+}
+
+#SchTSchFenster {position: absolute;top: 15%; left: 15%;width: 70%; height: 70%; background-color: #493328; display: none;z-index: 10; box-shadow: 0px 0px 0px 5px #211610, 0px 0px 0px 9px #39271E;
+}
+
+#SchTFenster {position: absolute;top: 15%; left: 15%;width: 70%; height: 70%; background-color: #493328; display: none;z-index: 10; box-shadow: 0px 0px 0px 5px #211610, 0px 0px 0px 9px #39271E;
+}
+
+#Pinnwand {position: absolute;top: 5%; left: 19%;width: 13%; height: 20%; background-image: url("../assets/FesteGegenstaende/Pinnwand.svg"); background-size: 100% 100%;
+}
+
+#PWFenster {position: absolute;top: 15%; left: 15%;width: 70%; height: 70%; background-color: #493328; display: none;z-index: 10; box-shadow: 0px 0px 0px 5px #211610, 0px 0px 0px 9px #39271E;
+}
+
+#SchTStuhl {position: absolute;bottom: 6%; left: 11%;width: 8%; height: 14%; background-image: url("../assets/FesteGegenstaende/Hocker_Schlafzimmer.svg");background-size: 100% 100%;
+}
+
+#Teppich {position: absolute;bottom: 15%; left: 31%;width: 35%; height: 35%; background-image: url("../assets/FesteGegenstaende/Tepich Schlafzimmer.svg");background-size: 100% 100%;
+	
+}
+
+#TeppichFenster {position: absolute;top: 15%; left: 15%;width: 70%; height: 70%; background-color: #493328; display: none;z-index: 10; box-shadow: 0px 0px 0px 5px #211610, 0px 0px 0px 9px #39271E;
+}
+
+#PflanzeSchlafzimmer {position: absolute;top: 18%; left: 3%;width: 10%; height: 25%; background-image: url("../assets/FesteGegenstaende/PflanzeSchlafzimmer.svg");background-size: 100% 100%;
+}
+
+#NTDoppelterBoden { position: absolute;top: 10%; left: 15%;width: 70%; height: 80%; background-color: #493328; display: none;z-index: 10; box-shadow: 0px 0px 0px 5px #211610, 0px 0px 0px 9px #39271E;background-image: url("../assets/FesteGegenstaende/NTDoppelterBoden.svg"); background-size: 100% 100%;
+}
+
+#NTZahl1 {position: absolute;top: 40%; left: 33%; width: 7%; height: 11%; font-family: VT323;font-size: 30px; font-weight: 800; white-space: pre-line; display: flex; justify-content: center; align-items: center;
+}
+
+#NTZahl2 {position: absolute;top: 40%; left: 42%; width: 7%; height: 11%; font-family: VT323;font-size: 30px; font-weight: 800; white-space: pre-line; display: flex; justify-content: center; align-items: center;
+}
+
+#NTZahl3 {position: absolute;top: 40%; left: 51%; width: 7%; height: 11%; font-family: VT323;font-size: 30px; font-weight: 800; white-space: pre-line; display: flex; justify-content: center; align-items: center;
+}
+
+#NTZahl4 {position: absolute;top: 40%; left: 60%; width: 7%; height: 11%;font-family: VT323;font-size: 30px; font-weight: 800; white-space: pre-line; display: flex; justify-content: center; align-items: center; 
+}
+
+#NTGeheimfachOffen { position: absolute;top: 10%; left: 15%;width: 70%; height: 80%; background-color: #493328; display: none;z-index: 10; box-shadow: 0px 0px 0px 5px #211610, 0px 0px 0px 9px #39271E;background-image: url("../assets/FesteGegenstaende/NTGeheimfachOffen.svg"); background-size: 100% 100%;
+}
+
+#NTSchluessel {position: absolute;top: 30%; left: 30%; width: 40%; height: 40%; cursor: pointer; object-fit: contain;
+}
