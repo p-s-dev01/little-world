@@ -131,6 +131,31 @@ getElementById("NTZahl4")
 const NTGeheimfachOffen=document. 
 getElementById("NTGeheimfachOffen")
 
+const NotizbuchSchT=document. 
+getElementById("NotizbuchSchT")
+
+const NotizbuchSchToffen=document. 
+getElementById("NotizbuchSchToffen")
+
+const StiftSchT=document. 
+getElementById("StiftSchT")
+
+const StiftSchToffen=document. 
+getElementById("StiftSchToffen")
+let StiftSchToffenGesammelt=false;
+
+const ZeitungSchT=document. 
+getElementById("ZeitungSchT")
+
+const ZeitungSchToffen=document.
+getElementById("ZeitungSchToffen")
+
+const GegenstandsDateien = {
+  Lakritz_Figur: "Lakritz_Figur.svg",
+  NTSchluessel: "NTSchluessel.svg",
+  StiftSchToffen: "Stift_Schreibtisch.png"
+};
+
 let NTSchubInt= 0;
 
 let NTZiffer1= 0;
@@ -194,22 +219,26 @@ BriefNT. addEventListener("click", function(event){ event.stopPropagation();Zeig
 BoxNT. addEventListener("click", function(event){ event.stopPropagation();ZeigeText("Diese Box ist ganz schön verstaubt, merkwürdig, was da wohl drin ist...");BoxNTInhalt.style.display="block";
 });
 
-BriefNTFenster.addEventListener("click", function() {
+BriefNTFenster.addEventListener("click", function(event) {
+	event.stopPropagation();
 	BriefNTFenster.style.display="none";
 	
 });
 
-QuittungNTFenster.addEventListener("click", function() {
+QuittungNTFenster.addEventListener("click", function(event) { 
+	event.stopPropagation();
 	QuittungNTFenster.style.display="none";
 	
 });
 
-AnhaengerNTFenster.addEventListener("click", function() {
+AnhaengerNTFenster.addEventListener("click", function(event) {
+	event.stopPropagation();
 	AnhaengerNTFenster.style.display="none";
 	
 });
 
-BoxNTInhalt.addEventListener("click", function() {
+BoxNTInhalt.addEventListener("click", function(event) {
+	event.stopPropagation();
 	BoxNTInhalt.style.display="none";
 	
 });
@@ -234,23 +263,28 @@ Teppich. addEventListener("click", function(){
 	ZeigeText("Obwohl es so scheint als wäre hier vor kurzem jemand gewesen, lassen dich manche Orte hinterfragen, ob der Schein vielleicht trügt."); TeppichFenster.style.display="block";
 });
 
-KSchFenster.addEventListener("click", function() {
+KSchFenster.addEventListener("click", function(event) {
+    event.stopPropagation();
     KSchFenster.style.display = "none";
 });
 
-SchTSchFenster.addEventListener("click", function() {
+SchTSchFenster.addEventListener("click", function(event) {
+    event.stopPropagation();
     SchTSchFenster.style.display = "none";
 });
 
-SchTFenster.addEventListener("click", function() {
+SchTFenster.addEventListener("click", function(event) {
+    event.stopPropagation();
     SchTFenster.style.display = "none";
 });
 
-PWFenster.addEventListener("click", function() {
+PWFenster.addEventListener("click", function(event) {
+    event.stopPropagation();
     PWFenster.style.display = "none";
 });
 
-TeppichFenster.addEventListener("click", function() {
+TeppichFenster.addEventListener("click", function(event) {
+    event.stopPropagation();
     TeppichFenster.style.display = "none";
 });
 
@@ -265,7 +299,8 @@ Lakritz_Figur.addEventListener("click", function(event){ event.stopPropagation()
 	
 });
 
-LagerFenster.addEventListener("click", function() {
+LagerFenster.addEventListener("click", function(event) {
+    event.stopPropagation();
 });
 
 LagerButtonauf. addEventListener("click", function(event){
@@ -284,7 +319,7 @@ NTSchluessel.addEventListener("click", function(event){ event.stopPropagation();
 });
 
 function Gesammelt(Gegenstand) {const Sammlung=document.createElement("img");
-Sammlung.src="assets/Gegenstaende/"+ Gegenstand+ ".svg"; LagerInhalt.appendChild(Sammlung);}
+Sammlung.src="assets/Gegenstaende/"+ GegenstandsDateien [Gegenstand]; LagerInhalt.appendChild(Sammlung);}
 
 function PackeEin(Gegenstand)  {
 	if (!Lager.includes(Gegenstand)){ 
@@ -294,17 +329,23 @@ function PackeEin(Gegenstand)  {
 		
 }}
 
-let Lager = JSON.parse(localStorage.getItem("Items")|| [],);
+let Lager = JSON.parse(localStorage.getItem("Items")||  "[]",);
 Lager.forEach(Gegenstand => {Gesammelt (Gegenstand)});
-if (Lager.includes("Lakritz_Figur")) {Lakritz_Figur.style.display="none"; 
-}
+if (Lager.includes("Lakritz_Figur")) {Lakritz_Figur.style.display="none";};
+if (Lager.includes("NTSchluessel")) {NTSchluessel.style.display="none"};
+if (Lager.includes("StiftSchToffen")) {StiftSchToffen.style.display="none";
+	SchTSchFenster.style.backgroundImage= 'url("assets/FesteGegenstaende/Schreibtisch_Schublade_ohne_Stift.png")';
+	StiftSchT.style.display="none";
+}; 
+
 NTDoppelterBoden.addEventListener("click", function() {
 NTDoppelterBoden.style.display="none"});
 //zwischen clicks text einblenden, die darauf hinweisen, dass bei der schublade was passiert//
 
-function NTZahlerhoehen (Zahlenfeld,Ziffer) {
-	Ziffer++;if (Ziffer > 9) {
-    Ziffer = 0;
+function NTZahlerhoehen (Zahlenfeld,Ziffer) { 
+	Ziffer++;if (Ziffer > 9) 
+	{ Ziffer = 0;
+
 } Zahlenfeld.textContent = Ziffer; 
 return Ziffer   
 }
@@ -344,4 +385,34 @@ NTZahl4.addEventListener("click", function(event) {
 
 NTGeheimfachOffen.addEventListener("click", function() {
 	NTGeheimfachOffen.style.display="none";
+});
+
+NotizbuchSchT. addEventListener("click", function(event){ event.stopPropagation();
+	ZeigeText("Ein Notizbuch... darin steht eine Mathematische Formel, jetzt weiß ich was ich gegen Langeweile tun kann");
+	NotizbuchSchToffen.style.display="block";
+});
+
+NotizbuchSchToffen.addEventListener("click", function(event) {
+	event.stopPropagation();
+	NotizbuchSchToffen.style.display="none";
+});
+
+StiftSchT. addEventListener("click", function(event){ event.stopPropagation();
+	ZeigeText("Wissenschaftler... Der Stift ist ja wie für mich gemacht, ich kann damit bestimmt etwas anfangen");
+	StiftSchToffen.style.display="block";
+});
+
+StiftSchToffen.addEventListener("click", function(event){ event.stopPropagation();PackeEin("StiftSchToffen"); 
+	console.log(Lager.includes("StiftSchToffen")); 
+	StiftSchToffen.style.display="none";  StiftSchT.style.display="none";
+	SchTSchFenster.style.backgroundImage= 'url("assets/FesteGegenstaende/Schreibtisch_Schublade_ohne_Stift.png")';
+});
+
+ZeitungSchT.addEventListener("click", function(event){ event.stopPropagation();
+	ZeigeText("Dieser Zeitungsartikel klingt etwas seltsam, fast als wäre er erfunden. Er scheint aber echt zu sein.");
+	ZeitungSchToffen.style.display="block";
+});
+
+ZeitungSchToffen.addEventListener("click", function(event){ event.stopPropagation();
+	ZeitungSchToffen.style.display="none";
 });

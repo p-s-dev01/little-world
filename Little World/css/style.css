@@ -27,7 +27,7 @@ background-repeat: no-repeat;}
 #Bett {width: 17%; height: 50%; position: absolute; bottom: 0; right: 15%;background-image: url("../assets/FesteGegenstaende/Bett.svg");background-size: 100% 100%;
 background-repeat: no-repeat;}
 
-#Textbox { position: absolute; bottom: 5%; background-color: rgba(26, 16, 30, 0.70); width: 75%; height: 10%; left: 10%; box-shadow: 0px 0px 0px 2px #6E527C, 0px 0px 0px 4px #34273F; display: none; color: #E8E2F0; font-size: clamp(25px 6px 40); padding: 3%; margin-left: auto; margin-right: auto; overflow-y: auto; z-index: 11;}
+#Textbox { position: absolute; bottom: 5%; background-color: rgba(26, 16, 30, 0.70); width: 75%; height: 10%; left: 10%; box-shadow: 0px 0px 0px 2px #6E527C, 0px 0px 0px 4px #34273F; display: none; color: #E8E2F0; font-size: clamp(16px, 3vw, 28px); padding: 3%; margin-left: auto; margin-right: auto; overflow-y: auto; z-index: 11;}
 
 #Nachttisch {width: 15%; height: 20%; position: absolute; bottom: 0; right: 0%; background-image: url("../assets/FesteGegenstaende/Nachttisch.svg");background-size: 100% 100%;
 }
@@ -81,7 +81,7 @@ background-repeat: no-repeat;}
 #SchTSchublade {width: 19%; height: 15%; background-color: transparent; position: absolute; top: 50%; right: 10%;
 }
 
-#SchTSchFenster {position: absolute;top: 15%; left: 15%;width: 70%; height: 70%; background-color: #493328; display: none;z-index: 10; box-shadow: 0px 0px 0px 5px #211610, 0px 0px 0px 9px #39271E;
+#SchTSchFenster {position: absolute;top: 15%; left: 15%;width: 70%; height: 70%; background-color: #493328; display: none;z-index: 10; box-shadow: 0px 0px 0px 5px #211610, 0px 0px 0px 9px #39271E; background-image: url(../assets/FesteGegenstaende/Schreibtisch_Schublade.png); background-size: 100% 100%;
 }
 
 #SchTFenster {position: absolute;top: 15%; left: 15%;width: 70%; height: 70%; background-color: #493328; display: none;z-index: 10; box-shadow: 0px 0px 0px 5px #211610, 0px 0px 0px 9px #39271E;
@@ -125,4 +125,22 @@ background-repeat: no-repeat;}
 }
 
 #NTSchluessel {position: absolute;top: 30%; left: 30%; width: 40%; height: 40%; cursor: pointer; object-fit: contain;
+}
+
+#NotizbuchSchT {position: absolute; bottom: 36%; right: 19%; width: 20%; height: 43%; z-index: 11;}
+
+
+#NotizbuchSchToffen {position: absolute;top: 20%; left: 20%; width: 60%; height: 60%; cursor: pointer; object-fit: contain;
+display: none; z-index: 12;}
+
+#StiftSchT {position: absolute; bottom: 36%; left: 48%; width: 8%; height: 40%; z-index: 11;}
+
+#StiftSchToffen {position: absolute;top: 20%; left: 20%; width: 60%; height: 60%; cursor: pointer; object-fit: contain;
+display: none; z-index: 12;}
+
+#ZeitungSchT {position: absolute; bottom: 36%; left: 16%; width: 27%; height: 40%; z-index: 11;
+}
+
+#ZeitungSchToffen {position: absolute;top: 10%; left: 10%; width: 80%; height: 80%; cursor: pointer; object-fit: contain;
+display: none; z-index: 12; background-image: url("../assets/Gegenstaende/Zeitungsartikel_Schreibtisch_VT323.png"); background-size: 100% 100%;
 }
