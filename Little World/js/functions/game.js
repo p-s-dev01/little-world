@@ -322,7 +322,7 @@ Schmetterkevin.addEventListener("click", function(event){ event.stopPropagation(
 Schmetterkevinoffen.addEventListener("click", function(event){ event.stopPropagation();PackeEin("Schmetterkevinoffen"); 
 	console.log(Lager.includes("Schmetterkevinoffen")); 
 	Schmetterkevinoffen.style.display="none";  Schmetterkevin.style.display="none";
-	KSchFenster.style.backgroundImage= 'url("assets/FesteGegenstaende/Kleiderschrank_Ansicht_ohne_Schmetterkevin.png")';
+	KSchFenster.style.backgroundImage= 'url("assets/FesteGegenstaende/Kleiderschrank_Ansicht_ohne_Stofftier.png")';
 });
 
 SchTSchFenster.addEventListener("click", function(event) {
