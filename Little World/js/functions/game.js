@@ -131,6 +131,73 @@ getElementById("NTZahl4")
 const NTGeheimfachOffen=document. 
 getElementById("NTGeheimfachOffen")
 
+const NotizbuchSchT=document. 
+getElementById("NotizbuchSchT")
+
+const NotizbuchSchToffen=document. 
+getElementById("NotizbuchSchToffen")
+
+const StiftSchT=document. 
+getElementById("StiftSchT")
+
+const StiftSchToffen=document. 
+getElementById("StiftSchToffen")
+let StiftSchToffenGesammelt=false;
+
+const ZeitungSchT=document. 
+getElementById("ZeitungSchT")
+
+const ZeitungSchToffen=document.
+getElementById("ZeitungSchToffen")
+
+const SchTVase=document. 
+getElementById("SchTVase")
+
+const WeißeRose=document.  
+getElementById("WeißeRose")
+let WeißeRoseGesammelt=false;
+
+const FlyerPW=document. 
+getElementById("FlyerPW")
+
+const FlyerPWoffen=document. 
+getElementById("FlyerPWoffen")
+
+const WINotizen=document. 
+getElementById("WINotizen")
+
+const WINotizenoffen=document. 
+getElementById("WINotizenoffen")	
+
+const Schmetterkevin=document. 
+getElementById("Schmetterkevin")
+
+const Schmetterkevinoffen=document. 
+getElementById("Schmetterkevinoffen")
+
+const Einkaufsliste=document. 
+getElementById("Einkaufsliste")
+
+const Einkaufslisteoffen=document. 
+getElementById("Einkaufslisteoffen")
+
+const Trainingsplan=document. 
+getElementById("Trainingsplan")
+
+const Trainingsplanoffen=document. 
+getElementById("Trainingsplanoffen")
+
+const Startbrief=document. 
+getElementById("Startbrief")
+
+const GegenstandsDateien = {
+  Lakritz_Figur: "Lakritz_Figur.svg",
+  NTSchluessel: "NTSchluessel.svg",
+  StiftSchToffen: "Stift_Schreibtisch.png",
+  WeißeRose: "WeißeRose.png",
+  Schmetterkevinoffen: "Stofftier_Schmetterling.png"
+};
+
 let NTSchubInt= 0;
 
 let NTZiffer1= 0;
@@ -144,8 +211,15 @@ oben.style.height="50%"; unten.style.height="50%";
 
 setTimeout(function() { 
 	Raum1.style.display="block";
-	ÜbergangStart.style.display="none";}, 2000);
+	ÜbergangStart.style.display="none";
+	if (localStorage.getItem("StartbriefAngezeigt") !== "true") {
+		Startbrief.style.display="block";
+		localStorage.setItem("StartbriefAngezeigt", "true");
+	}
+}, 2000);
 });
+
+
 
 Bett. addEventListener("click", function(){ 
 	ZeigeText("Das Bett strahlt eine so bekannte Wärme aus, trotzdem ist es so unheimlich fremd.");
@@ -194,28 +268,32 @@ BriefNT. addEventListener("click", function(event){ event.stopPropagation();Zeig
 BoxNT. addEventListener("click", function(event){ event.stopPropagation();ZeigeText("Diese Box ist ganz schön verstaubt, merkwürdig, was da wohl drin ist...");BoxNTInhalt.style.display="block";
 });
 
-BriefNTFenster.addEventListener("click", function() {
+BriefNTFenster.addEventListener("click", function(event) {
+	event.stopPropagation();
 	BriefNTFenster.style.display="none";
 	
 });
 
-QuittungNTFenster.addEventListener("click", function() {
+QuittungNTFenster.addEventListener("click", function(event) { 
+	event.stopPropagation();
 	QuittungNTFenster.style.display="none";
 	
 });
 
-AnhaengerNTFenster.addEventListener("click", function() {
+AnhaengerNTFenster.addEventListener("click", function(event) {
+	event.stopPropagation();
 	AnhaengerNTFenster.style.display="none";
 	
 });
 
-BoxNTInhalt.addEventListener("click", function() {
+BoxNTInhalt.addEventListener("click", function(event) {
+	event.stopPropagation();
 	BoxNTInhalt.style.display="none";
 	
 });
 
 Kleiderschrank. addEventListener("click", function(){ 
-	ZeigeText("Komisch... der Kleiderschrank ist leer, bis auf..."); KSchFenster.style.display="block";
+	ZeigeText("Das ist ein ungewöhnlich leerer Kleiderschrank. Wem die Sachen wohl gehören?"); KSchFenster.style.display="block";
 });
 
 SchTSchublade. addEventListener("click", function(event){ event.stopPropagation();
@@ -227,30 +305,43 @@ Schreibtisch. addEventListener("click", function(){
 });
 
 Pinnwand. addEventListener("click", function(){ 
-	ZeigeText("Manche Dinge hier kommen dir sehr bekannt vor, die Pinnwand gehört nicht dazu. Du bist dir unsicher was dich mehr verunsichert... "); PWFenster.style.display="block";
+	ZeigeText("Manche Dinge hier kommen dir sehr bekannt vor, die Pinnwand gehört nicht dazu. Du bist dir nicht sicher, was dich mehr verunsichert... "); PWFenster.style.display="block";
 });
 
 Teppich. addEventListener("click", function(){ 
 	ZeigeText("Obwohl es so scheint als wäre hier vor kurzem jemand gewesen, lassen dich manche Orte hinterfragen, ob der Schein vielleicht trügt."); TeppichFenster.style.display="block";
 });
 
-KSchFenster.addEventListener("click", function() {
+KSchFenster.addEventListener("click", function(event) {
+    event.stopPropagation();
     KSchFenster.style.display = "none";
 });
+Schmetterkevin.addEventListener("click", function(event){ event.stopPropagation(); 
+	Schmetterkevinoffen.style.display="block"; 
+});
+Schmetterkevinoffen.addEventListener("click", function(event){ event.stopPropagation();PackeEin("Schmetterkevinoffen"); 
+	console.log(Lager.includes("Schmetterkevinoffen")); 
+	Schmetterkevinoffen.style.display="none";  Schmetterkevin.style.display="none";
+	KSchFenster.style.backgroundImage= 'url("assets/FesteGegenstaende/Kleiderschrank_Ansicht_ohne_Stofftier.png")';
+});
 
-SchTSchFenster.addEventListener("click", function() {
+SchTSchFenster.addEventListener("click", function(event) {
+    event.stopPropagation();
     SchTSchFenster.style.display = "none";
 });
 
-SchTFenster.addEventListener("click", function() {
+SchTFenster.addEventListener("click", function(event) {
+    event.stopPropagation();
     SchTFenster.style.display = "none";
 });
 
-PWFenster.addEventListener("click", function() {
+PWFenster.addEventListener("click", function(event) {
+    event.stopPropagation();
     PWFenster.style.display = "none";
 });
 
-TeppichFenster.addEventListener("click", function() {
+TeppichFenster.addEventListener("click", function(event) {
+    event.stopPropagation();
     TeppichFenster.style.display = "none";
 });
 
@@ -265,7 +356,8 @@ Lakritz_Figur.addEventListener("click", function(event){ event.stopPropagation()
 	
 });
 
-LagerFenster.addEventListener("click", function() {
+LagerFenster.addEventListener("click", function(event) {
+    event.stopPropagation();
 });
 
 LagerButtonauf. addEventListener("click", function(event){
@@ -280,11 +372,11 @@ Textbox.style.display="none";
 });
 
 NTSchluessel.addEventListener("click", function(event){ event.stopPropagation();PackeEin("NTSchluessel"); console.log(Lager.includes("NTSchluessel")); 
-	NTSchluessel.style.display="none";
+	ZeigeText ("Ein Schlüssel. Aber wozu? Hier gibt es nichts, das er öffnen könnte. Ich stecke ihn ein. Irgendwo muss es doch ein passendes Schloss geben.");NTSchluessel.style.display="none"; 
 });
 
 function Gesammelt(Gegenstand) {const Sammlung=document.createElement("img");
-Sammlung.src="assets/Gegenstaende/"+ Gegenstand+ ".svg"; LagerInhalt.appendChild(Sammlung);}
+Sammlung.src="assets/Gegenstaende/"+ GegenstandsDateien [Gegenstand]; LagerInhalt.appendChild(Sammlung);}
 
 function PackeEin(Gegenstand)  {
 	if (!Lager.includes(Gegenstand)){ 
@@ -294,17 +386,27 @@ function PackeEin(Gegenstand)  {
 		
 }}
 
-let Lager = JSON.parse(localStorage.getItem("Items")|| [],);
+let Lager = JSON.parse(localStorage.getItem("Items")||  "[]",);
 Lager.forEach(Gegenstand => {Gesammelt (Gegenstand)});
-if (Lager.includes("Lakritz_Figur")) {Lakritz_Figur.style.display="none"; 
-}
+if (Lager.includes("Lakritz_Figur")) {Lakritz_Figur.style.display="none";};
+if (Lager.includes("NTSchluessel")) {NTSchluessel.style.display="none"};
+if (Lager.includes("StiftSchToffen")) {StiftSchToffen.style.display="none";
+	SchTSchFenster.style.backgroundImage= 'url("assets/FesteGegenstaende/Schreibtisch_Schublade_ohne_Stift.png")';
+	StiftSchT.style.display="none";}
+if (Lager.includes("WeißeRose")) {WeißeRose.style.display="none"};
+if (Lager.includes("Schmetterkevinoffen")) {Schmetterkevinoffen.style.display="none";
+	KSchFenster.style.backgroundImage= 'url("assets/FesteGegenstaende/Kleiderschrank_Ansicht_ohne_Stofftier.png")';
+	Schmetterkevin.style.display="none";}
+ 
+
 NTDoppelterBoden.addEventListener("click", function() {
 NTDoppelterBoden.style.display="none"});
 //zwischen clicks text einblenden, die darauf hinweisen, dass bei der schublade was passiert//
 
-function NTZahlerhoehen (Zahlenfeld,Ziffer) {
-	Ziffer++;if (Ziffer > 9) {
-    Ziffer = 0;
+function NTZahlerhoehen (Zahlenfeld,Ziffer) { 
+	Ziffer++;if (Ziffer > 9) 
+	{ Ziffer = 0;
+
 } Zahlenfeld.textContent = Ziffer; 
 return Ziffer   
 }
@@ -344,4 +446,83 @@ NTZahl4.addEventListener("click", function(event) {
 
 NTGeheimfachOffen.addEventListener("click", function() {
 	NTGeheimfachOffen.style.display="none";
+});
+
+NotizbuchSchT. addEventListener("click", function(event){ event.stopPropagation();
+	ZeigeText("Ein Notizbuch... darin steht eine Mathematische Formel, jetzt weiß ich was ich gegen Langeweile tun kann");
+	NotizbuchSchToffen.style.display="block";
+});
+
+NotizbuchSchToffen.addEventListener("click", function(event) {
+	event.stopPropagation();
+	NotizbuchSchToffen.style.display="none";
+});
+
+StiftSchT. addEventListener("click", function(event){ event.stopPropagation();
+	ZeigeText("Wissenschaftler... Der Stift ist ja wie für mich gemacht, ich kann damit bestimmt etwas anfangen");
+	StiftSchToffen.style.display="block";
+});
+
+StiftSchToffen.addEventListener("click", function(event){ event.stopPropagation();PackeEin("StiftSchToffen"); 
+	console.log(Lager.includes("StiftSchToffen")); 
+	StiftSchToffen.style.display="none";  StiftSchT.style.display="none";
+	SchTSchFenster.style.backgroundImage= 'url("assets/FesteGegenstaende/Schreibtisch_Schublade_ohne_Stift.png")';
+});
+
+ZeitungSchT.addEventListener("click", function(event){ event.stopPropagation();
+	ZeigeText("Dieser Zeitungsartikel klingt etwas seltsam, fast als wäre er erfunden. Er scheint aber echt zu sein.");
+	ZeitungSchToffen.style.display="block";
+});
+
+ZeitungSchToffen.addEventListener("click", function(event){ event.stopPropagation();
+	ZeitungSchToffen.style.display="none";
+});
+
+SchTVase.addEventListener("click", function(event){ event.stopPropagation();
+	WeißeRose.style.display="block"; ZeigeText("Weiße Rosen sind meine Lieblingsblumen, es stört bestimmt niemanden, wenn ich eine mitnehme.");
+});
+
+WeißeRose.addEventListener("click", function(event){ event.stopPropagation();PackeEin("WeißeRose"); console.log(Lager.includes("WeißeRose")); 
+	WeißeRose.style.display="none"; SchTVase.style.display="none";
+	
+});
+
+FlyerPW. addEventListener("click", function(event){ event.stopPropagation();
+	ZeigeText("Der Flyer bewirbt eine Ausstellung, die in der Nähe stattfindet. Ich sollte mir das unbedingt ansehen... vorausgesetzt ich komme hier auch irgendwann raus");
+	FlyerPWoffen.style.display="block";
+});
+
+FlyerPWoffen.addEventListener("click", function(event){ event.stopPropagation();
+	FlyerPWoffen.style.display="none";
+});
+
+WINotizen. addEventListener("click", function(event){ event.stopPropagation();
+	ZeigeText("Binärcode zu lernen hat mich so viel Zeit gekostet... Wer hat diese Notizen gemacht? Die Handschrift kommt mir bekannt vor.");
+	WINotizenoffen.style.display="block";
+});
+
+WINotizenoffen.addEventListener("click", function(event){ event.stopPropagation();
+	WINotizenoffen.style.display="none";
+});
+
+Einkaufsliste. addEventListener("click", function(event){ event.stopPropagation();
+	ZeigeText("Eine Einkaufsliste... lebt hier noch jemand?");
+	Einkaufslisteoffen.style.display="block";
+});
+
+Einkaufslisteoffen.addEventListener("click", function(event){ event.stopPropagation();
+	Einkaufslisteoffen.style.display="none";
+});
+
+Trainingsplan. addEventListener("click", function(event){ event.stopPropagation();
+	ZeigeText("Einen Trainingsplan im Kleiderschrank, neben diesen Klamotten, hab ich nicht erwartet.");
+	Trainingsplanoffen.style.display="block";
+});
+
+Trainingsplanoffen.addEventListener("click", function(event){ event.stopPropagation();
+	Trainingsplanoffen.style.display="none";
+});
+
+Startbrief.addEventListener("click", function(event){ event.stopPropagation();
+	Startbrief.style.display="none";
 });
