@@ -15,6 +15,8 @@ getElementById("Raum1");
 const Bett=document. 
 getElementById("Bett");
 
+const BärtholomewPlatziert=document.getElementById("BärtholomewPlatziert");
+
 const Textbox=document. 
 getElementById("Textbox");
 
@@ -190,15 +192,88 @@ getElementById("Trainingsplanoffen")
 const Startbrief=document. 
 getElementById("Startbrief")
 
+const TürSchlafzimmer=document. 
+getElementById("TürSchlafzimmer")
+
+const Raum2=document. 
+getElementById("Raum2")
+
+const TürWohnzimmer=document. 
+getElementById("TürWohnzimmer")
+
+const Weihnachtsbaum=document. 
+getElementById("Weihnachtsbaum")
+
+const Geschenk=document. 
+getElementById("Geschenk")
+
+const Räume=document. 
+getElementById("Räume")
+
+const Schere=document. 
+getElementById("Schere")
+
+const Bärtholomew=document. 
+getElementById("Bärtholomew")
+
+const Spiegelzettel=document. 
+getElementById("Spiegelzettel")
+
+const Spiegelansicht=document. 
+getElementById("Spiegelansicht")
+
+const SpiegelansichtBild=document.getElementById("SpiegelansichtBild");
+const SpiegelAbschlussText=document.getElementById("SpiegelAbschlussText");
+const SpiegelReflexionRaum=document.getElementById("SpiegelReflexionRaum");
+const SpiegelReflexionAnsicht=document.getElementById("SpiegelReflexionAnsicht");
+const DeckeSofaZiel=document.getElementById("DeckeSofaZiel");
+const LakritzPlatziert=document.getElementById("LakritzPlatziert");
+const WeißeRosePlatziert=document.getElementById("WeißeRosePlatziert");
+
+const Spiegel = document. 
+getElementById("Spiegel");
+
+const Adventskranz=document.
+getElementById("Adventskranz");
+
+const AdventskranzZettel=document.
+getElementById("AdventskranzZettel");
+
+const AdventskranzAnsicht=document.
+getElementById("AdventskranzAnsicht");
+
+const Kerzenhinweis=document.
+getElementById("Kerzenhinweis");
+
+const KerzeSammeln=document.
+getElementById("KerzeSammeln");
+
+const Trainingsnotiz=document.
+getElementById("Trainingsnotiz");
+
+const TrainingsnotizAnsicht=document.
+getElementById("TrainingsnotizAnsicht");
+
+const Mathehinweis=document.
+getElementById("Mathehinweis");
+
+const MathehinweisAnsicht=document.
+getElementById("MathehinweisAnsicht");
+
 const GegenstandsDateien = {
   Lakritz_Figur: "Lakritz_Figur.svg",
   NTSchluessel: "NTSchluessel.svg",
   StiftSchToffen: "Stift_Schreibtisch.png",
   WeißeRose: "WeißeRose.png",
-  Schmetterkevinoffen: "Stofftier_Schmetterling.png"
+  Schmetterkevinoffen: "Stofftier_Schmetterling.png",
+  Schere: "Schere.png",
+  Bärtholomew: "Bärtholomew.png",
+  Kerze: "Kerze_Schreibtisch.png",
+  Kerzenhinweis: "Kerzenhinweis_Leer.png"
 };
 
 let NTSchubInt= 0;
+let GeheimfachNeuVerschlossen = localStorage.getItem("GeheimfachNeuVerschlossenNachGeräusch") === "true";
 
 let NTZiffer1= 0;
 let NTZiffer2= 0;
@@ -210,12 +285,12 @@ let NTZiffer4= 0;
 oben.style.height="50%"; unten.style.height="50%";
 
 setTimeout(function() { 
-	Raum1.style.display="block";
-	ÜbergangStart.style.display="none";
+	Raum1.style.display="block"; Räume.style.display="block";
 	if (localStorage.getItem("StartbriefAngezeigt") !== "true") {
 		Startbrief.style.display="block";
 		localStorage.setItem("StartbriefAngezeigt", "true");
 	}
+	oben.style.height="0%"; unten.style.height="0%";
 }, 2000);
 });
 
@@ -256,7 +331,17 @@ NTInhalt.style.display="none";
 Textbox.style.display="none";
 });
 
-QuittungNT. addEventListener("click", function(event){ event.stopPropagation();ZeigeText("Eine alte, leicht vergilbte Quittung. Die Schrift ist größtenteils verblasst. Offenbar wurde hier vor langer Zeit etwas gekauft.");QuittungNTFenster.style.display="block";
+QuittungNT. addEventListener("click", function(event){ event.stopPropagation();
+	if (localStorage.getItem("AdventskranzZettelGelesen") === "true") {
+		ZeigeText("Hat der Nachttisch gerade ein Geräusch gemacht... oder war das Einbildung?");
+		localStorage.setItem("KerzenhinweisFreigeschaltet", "true");
+		Kerzenhinweis.style.display = "block";
+		GeheimfachNeuVerschlossen = true;
+		localStorage.setItem("GeheimfachNeuVerschlossenNachGeräusch", "true");
+	} else {
+		ZeigeText("Eine alte, leicht vergilbte Quittung. Die Schrift ist größtenteils verblasst. Offenbar wurde hier vor langer Zeit etwas gekauft.");
+	}
+	QuittungNTFenster.style.display="block";
 });
 
 AnhaengerNT. addEventListener("click", function(event){ event.stopPropagation();ZeigeText("Ein kleiner Anhänger, darauf ist ein Bild, es kommt mir seltsam bekannt vor... wer ist das neben mir?"); AnhaengerNTFenster.style.display="block";
@@ -376,6 +461,45 @@ NTSchluessel.addEventListener("click", function(event){ event.stopPropagation();
 });
 
 function Gesammelt(Gegenstand) {const Sammlung=document.createElement("img");
+	const platzierbareGegenstaende=["Bärtholomew", "Lakritz_Figur", "WeißeRose"];
+	Sammlung.draggable=!platzierbareGegenstaende.includes(Gegenstand); Sammlung.dataset.gegenstand = Gegenstand; 
+	Sammlung.addEventListener("dragstart", function(event){ event.dataTransfer.setData("text/plain", Sammlung.dataset.gegenstand);
+		if (["Bärtholomew", "Lakritz_Figur", "WeißeRose"].includes(Sammlung.dataset.gegenstand)) {document.body.classList.add("gegenstand-platzieren");}
+	});
+	Sammlung.addEventListener("dragend", function(){document.body.classList.remove("gegenstand-platzieren");});
+	if (platzierbareGegenstaende.includes(Gegenstand)) {
+		Sammlung.style.touchAction="none";
+		Sammlung.addEventListener("pointerdown", function(event) {ZieheAusLager(event, Sammlung);});
+	}
+	if (Gegenstand === "Kerze") {
+		Sammlung.addEventListener("dragover", function(event) {event.preventDefault();});
+		Sammlung.addEventListener("drop", function(event) {
+			event.preventDefault();
+			event.stopPropagation();
+			const gezogenerGegenstand=event.dataTransfer.getData("text/plain");
+			if (gezogenerGegenstand === "Kerzenhinweis" && Lager.includes("Kerzenhinweis") && localStorage.getItem("KerzenhinweisErwärmt") !== "true") {
+				localStorage.setItem("KerzenhinweisErwärmt", "true");
+				const KerzenhinweisImLager=LagerInhalt.querySelector('img[data-gegenstand="Kerzenhinweis"]');
+				if (KerzenhinweisImLager) {KerzenhinweisImLager.src="assets/Gegenstaende/Kerzenhinweis_0111.png";}
+				if (localStorage.getItem("Lakritz_FigurPlatziert") !== "true") {Trainingsnotiz.style.display="block";}
+				ZeigeText("Unter der Wärme der Flamme erscheint eine verborgene Zahl: 0111. Die sollte ich mir merken.");
+			}
+		});
+	}
+	if (Gegenstand === "Schere") {
+		Sammlung.addEventListener("click", function(event) {
+			event.stopPropagation();
+			if (Raum2.style.display !== "block" || localStorage.getItem("Geschenk untersucht") !== "true" || localStorage.getItem("GeschenkGeöffnet") === "true") {return;}
+			localStorage.setItem("GeschenkGeöffnet", "true");
+			Lager.splice(Lager.indexOf("Schere"), 1);
+			localStorage.setItem("Items", JSON.stringify(Lager));
+			Sammlung.remove();
+			LagerFenster.style.display="none";
+			Bärtholomew.style.display="block";
+			if (!ZeigeSpiegelFinale()) {Spiegelzettel.style.display="block";}
+			ZeigeText("Mit der Schere durchtrenne ich das Band. Im Geschenk liegt Bärtholomew.");
+		});
+	}
 Sammlung.src="assets/Gegenstaende/"+ GegenstandsDateien [Gegenstand]; LagerInhalt.appendChild(Sammlung);}
 
 function PackeEin(Gegenstand)  {
@@ -387,17 +511,185 @@ function PackeEin(Gegenstand)  {
 }}
 
 let Lager = JSON.parse(localStorage.getItem("Items")||  "[]",);
+["Bärtholomew", "Lakritz_Figur", "WeißeRose"].forEach(function(Gegenstand) {
+	if (localStorage.getItem(Gegenstand + "Platziert") === "true") {
+		Lager = Lager.filter(function(gespeicherterGegenstand) {return gespeicherterGegenstand !== Gegenstand;});
+	}
+});
+localStorage.setItem("Items", JSON.stringify(Lager));
 Lager.forEach(Gegenstand => {Gesammelt (Gegenstand)});
-if (Lager.includes("Lakritz_Figur")) {Lakritz_Figur.style.display="none";};
-if (Lager.includes("NTSchluessel")) {NTSchluessel.style.display="none"};
+if (localStorage.getItem("BärtholomewPlatziert") === "true") {BärtholomewPlatziert.style.display="block";}
+if (localStorage.getItem("Lakritz_FigurPlatziert") === "true") {LakritzPlatziert.style.display="block";}
+if (localStorage.getItem("WeißeRosePlatziert") === "true") {WeißeRosePlatziert.style.display="block";}
+function ZeigeSpiegelFinale() {
+	return ["Bärtholomew", "Lakritz_Figur", "WeißeRose"].every(function(Gegenstand) {return localStorage.getItem(Gegenstand + "Platziert") === "true";});
+}
+function ZeigeReflexionImRaum() {
+	SpiegelReflexionRaum.style.display="block";
+	requestAnimationFrame(function() {SpiegelReflexionRaum.style.opacity=".72";});
+}
+if (ZeigeSpiegelFinale()) {ZeigeReflexionImRaum(); Spiegelzettel.style.display="none";}
+function PruefeAblage(gezogenerGegenstand, erwarteterGegenstand, platziertesBild, bestaetigung) {
+	if (gezogenerGegenstand !== erwarteterGegenstand) {
+		ZeigeText("Das fühlt sich nicht richtig an.");
+		return;
+	}
+	if (!Lager.includes(erwarteterGegenstand)) {return;}
+	Lager.splice(Lager.indexOf(erwarteterGegenstand), 1);
+	localStorage.setItem("Items", JSON.stringify(Lager));
+	localStorage.setItem(erwarteterGegenstand + "Platziert", "true");
+	const bildImLager=LagerInhalt.querySelector('img[data-gegenstand="' + erwarteterGegenstand + '"]');
+	if (bildImLager) {bildImLager.remove();}
+	platziertesBild.style.display="block";
+	if (erwarteterGegenstand === "Lakritz_Figur") {
+		Trainingsnotiz.style.display="none";
+		TrainingsnotizAnsicht.style.display="none";
+	}
+	ZeigeText(bestaetigung);
+	if (ZeigeSpiegelFinale()) {
+		Spiegelzettel.style.display="none";
+		SpiegelansichtBild.src="assets/FesteGegenstaende/Spiegel_Ansicht_ohne_Zettel.png";
+		SpiegelReflexionAnsicht.style.display="block";
+		SpiegelAbschlussText.style.display="block";
+		ZeigeReflexionImRaum();
+	}
+}
+function PlatziereGegenstand(event, erwarteterGegenstand, platziertesBild, bestaetigung) {
+	event.preventDefault();
+	event.stopPropagation();
+	PruefeAblage(event.dataTransfer.getData("text/plain"), erwarteterGegenstand, platziertesBild, bestaetigung);
+}
+function PunktImElement(x, y, element) {
+	const Bereich=element.getBoundingClientRect();
+	return x >= Bereich.left && x <= Bereich.right && y >= Bereich.top && y <= Bereich.bottom;
+}
+function ZieheAusLager(event, Sammlung) {
+	if (event.button !== 0 || !Lager.includes(Sammlung.dataset.gegenstand)) {return;}
+	event.preventDefault();
+	const Gegenstand=Sammlung.dataset.gegenstand;
+	const Ziehbild=Sammlung.cloneNode();
+	Ziehbild.removeAttribute("data-gegenstand");
+	Ziehbild.draggable=false;
+	Ziehbild.style.position="fixed";
+	Ziehbild.style.width="clamp(64px, 8vw, 120px)";
+	Ziehbild.style.height="clamp(64px, 8vw, 120px)";
+	Ziehbild.style.objectFit="contain";
+	Ziehbild.style.pointerEvents="none";
+	Ziehbild.style.zIndex="9999";
+	Ziehbild.style.transform="translate(-50%, -50%)";
+	document.body.appendChild(Ziehbild);
+	document.body.classList.add("gegenstand-platzieren");
+	function BewegeBild(bewegungsEvent) {
+		Ziehbild.style.left=bewegungsEvent.clientX + "px";
+		Ziehbild.style.top=bewegungsEvent.clientY + "px";
+	}
+	BewegeBild(event);
+	function BeendeZiehen(endeEvent, ablegen) {
+		document.removeEventListener("pointermove", BewegeBild);
+		document.removeEventListener("pointerup", Loslassen);
+		document.removeEventListener("pointercancel", Abbrechen);
+		Ziehbild.remove();
+		document.body.classList.remove("gegenstand-platzieren");
+		if (!ablegen) {return;}
+		const Ziele=[Bett, DeckeSofaZiel, Spiegelansicht];
+		const ZielGetroffen=Ziele.some(function(Ziel) {return PunktImElement(endeEvent.clientX, endeEvent.clientY, Ziel);});
+		if (!ZielGetroffen) {return;}
+		if (Gegenstand === "Bärtholomew" && PunktImElement(endeEvent.clientX, endeEvent.clientY, Bett)) {PruefeAblage(Gegenstand, "Bärtholomew", BärtholomewPlatziert, "Hier gehört er hin.");}
+		else if (Gegenstand === "Lakritz_Figur" && PunktImElement(endeEvent.clientX, endeEvent.clientY, DeckeSofaZiel)) {PruefeAblage(Gegenstand, "Lakritz_Figur", LakritzPlatziert, "Das wäre wohl auch sein Lieblingsplatz.");}
+		else if (Gegenstand === "WeißeRose" && PunktImElement(endeEvent.clientX, endeEvent.clientY, Spiegelansicht)) {PruefeAblage(Gegenstand, "WeißeRose", WeißeRosePlatziert, "Jetzt fehlt hier nichts mehr.");}
+		else {ZeigeText("Das fühlt sich nicht richtig an.");}
+	}
+	function Loslassen(endeEvent) {BeendeZiehen(endeEvent, true);}
+	function Abbrechen(endeEvent) {BeendeZiehen(endeEvent, false);}
+	document.addEventListener("pointermove", BewegeBild);
+	document.addEventListener("pointerup", Loslassen);
+	document.addEventListener("pointercancel", Abbrechen);
+}
+function ZeigerAufBett(event) {
+	const BettBereich=Bett.getBoundingClientRect();
+	return event.clientX >= BettBereich.left && event.clientX <= BettBereich.right && event.clientY >= BettBereich.top && event.clientY <= BettBereich.bottom;
+}
+Raum1.addEventListener("dragover", function(event) {
+	if (ZeigerAufBett(event)) {event.preventDefault();}
+}, true);
+Raum1.addEventListener("drop", function(event) {
+	if (ZeigerAufBett(event)) {PlatziereGegenstand(event, "Bärtholomew", BärtholomewPlatziert, "Hier gehört er hin.");}
+}, true);
+DeckeSofaZiel.addEventListener("dragover", function(event) {event.preventDefault();});
+DeckeSofaZiel.addEventListener("drop", function(event) {PlatziereGegenstand(event, "Lakritz_Figur", LakritzPlatziert, "Das wäre wohl auch sein Lieblingsplatz.");});
+Spiegelansicht.addEventListener("dragover", function(event) {event.preventDefault();});
+Spiegelansicht.addEventListener("drop", function(event) {PlatziereGegenstand(event, "WeißeRose", WeißeRosePlatziert, "Jetzt fehlt hier nichts mehr.");});
+if (Lager.includes("Lakritz_Figur") || localStorage.getItem("Lakritz_FigurPlatziert") === "true") {Lakritz_Figur.style.display="none";};
+if (Lager.includes("NTSchluessel")||(localStorage.getItem("TuerGeoeffnet")=== "true")) {NTSchluessel.style.display="none"};
 if (Lager.includes("StiftSchToffen")) {StiftSchToffen.style.display="none";
 	SchTSchFenster.style.backgroundImage= 'url("assets/FesteGegenstaende/Schreibtisch_Schublade_ohne_Stift.png")';
 	StiftSchT.style.display="none";}
-if (Lager.includes("WeißeRose")) {WeißeRose.style.display="none"};
+if (Lager.includes("WeißeRose") || localStorage.getItem("WeißeRosePlatziert") === "true") {WeißeRose.style.display="none"};
 if (Lager.includes("Schmetterkevinoffen")) {Schmetterkevinoffen.style.display="none";
 	KSchFenster.style.backgroundImage= 'url("assets/FesteGegenstaende/Kleiderschrank_Ansicht_ohne_Stofftier.png")';
 	Schmetterkevin.style.display="none";}
+	if (Lager.includes("Schere")) {Schere.style.display="none"};
+	if (Lager.includes("Bärtholomew") || localStorage.getItem("BärtholomewPlatziert") === "true") {Bärtholomew.style.display="none"};
+	if (Lager.includes("Kerze")) {
+		SchTFenster.style.backgroundImage='url("assets/FesteGegenstaende/Schreibtisch_Ansicht_ohne_Kerze.png")';
+		KerzeSammeln.style.display="none";
+	}
+	if (Lager.includes("Kerzenhinweis")) {Kerzenhinweis.style.display="none";}
+	if (localStorage.getItem("KerzenhinweisErwärmt") === "true") {
+		const KerzenhinweisImLager=LagerInhalt.querySelector('img[data-gegenstand="Kerzenhinweis"]');
+		if (KerzenhinweisImLager) {KerzenhinweisImLager.src="assets/Gegenstaende/Kerzenhinweis_0111.png";}
+	}
+
+	if (localStorage.getItem("GeschenkGeöffnet") === "true" && !Lager.includes("Bärtholomew") && localStorage.getItem("BärtholomewPlatziert") !== "true") {
+    Bärtholomew.style.display = "block";
+}
+if (localStorage.getItem("GeschenkGeöffnet") === "true" && !ZeigeSpiegelFinale()) {
+	Spiegelzettel.style.display = "block";
+}
+if (localStorage.getItem("KerzenhinweisFreigeschaltet") === "true" && !Lager.includes("Kerzenhinweis")) {
+	Kerzenhinweis.style.display = "block";
+}
+if (localStorage.getItem("KerzenhinweisErwärmt") === "true" && localStorage.getItem("Lakritz_FigurPlatziert") !== "true") {
+	Trainingsnotiz.style.display = "block";
+}
+if (localStorage.getItem("TrainingsplanUntersucht") === "true") {
+	Mathehinweis.style.display = "block";
+}
  
+	TürSchlafzimmer.addEventListener("dragover", function(event) {event.preventDefault ();
+
+	});
+	Geschenk.addEventListener("dragover", function(event) {event.preventDefault ();
+
+	});
+
+	TürSchlafzimmer.addEventListener("drop", function(event){
+		const gezogenerGegenstand=event.dataTransfer.getData("text/plain"); event.preventDefault ();
+		if (gezogenerGegenstand==="NTSchluessel") {localStorage.setItem("TuerGeoeffnet", "true");
+
+		const schluesselPosition=Lager.indexOf("NTSchluessel");
+		Lager.splice (schluesselPosition, 1); localStorage.setItem("Items", JSON.stringify(Lager)); 
+		
+		const schluesselBild=LagerInhalt.querySelector('img[data-gegenstand="NTSchluessel"]');
+		schluesselBild.remove();
+	}
+	});
+
+	Geschenk.addEventListener("drop", function(event){
+		const gezogenerGegenstand=event.dataTransfer.getData("text/plain"); event.preventDefault ();
+		if (gezogenerGegenstand==="Schere") {
+
+		localStorage.setItem("GeschenkGeöffnet", "true"); Bärtholomew.style.display= "block"; Spiegelzettel.style.display = "block";
+			
+			/*localStorage.setItem("Bärtholomew", "true");
+
+		const ScherePosition=Lager.indexOf("Schere");
+		Lager.splice (ScherePosition, 1); localStorage.setItem("Items", JSON.stringify(Lager)); 
+		
+		const SchereBild=LagerInhalt.querySelector('img[data-gegenstand="Schere"]');
+		SchereBild.remove();*/
+	}
+	});
 
 NTDoppelterBoden.addEventListener("click", function() {
 NTDoppelterBoden.style.display="none"});
@@ -412,10 +704,13 @@ return Ziffer
 }
 
 function NTCodePruefen() {
-	if (NTZiffer1 === 8 && NTZiffer2 === 9 && NTZiffer3 === 4 && NTZiffer4 === 6 ) {
-		NTGeheimfachOffen.style.display = "block";
+	if (!GeheimfachNeuVerschlossen && NTZiffer1 === 8 && NTZiffer2 === 9 && NTZiffer3 === 4 && NTZiffer4 === 6 ) {
+		NTGeheimfachOffen.style.display = "block"; 
      // console.log("Code richtig");
 }
+if (GeheimfachNeuVerschlossen && !Lager.includes("Schere") && localStorage.getItem("GeschenkGeöffnet") !== "true" && (NTZiffer1 === 4 && NTZiffer2 === 7 && NTZiffer3 === 4 && NTZiffer4 === 1 )) {Schere.style.display="block"; 
+		NTGeheimfachOffen.style.display = "block";}
+
 	 
 }
 
@@ -515,8 +810,14 @@ Einkaufslisteoffen.addEventListener("click", function(event){ event.stopPropagat
 });
 
 Trainingsplan. addEventListener("click", function(event){ event.stopPropagation();
-	ZeigeText("Einen Trainingsplan im Kleiderschrank, neben diesen Klamotten, hab ich nicht erwartet.");
-	Trainingsplanoffen.style.display="block";
+	if (localStorage.getItem("TrainingsnotizGelesen") === "true") {
+		ZeigeText("Die Notiz passt zum Plan. Eine der fünf Übungen war besetzt, die übrigen habe ich gemacht.");
+		localStorage.setItem("TrainingsplanUntersucht", "true");
+		Mathehinweis.style.display="block";
+		Trainingsplanoffen.style.display="block";
+	} else {
+		ZeigeText("Ein Trainingsplan im Kleiderschrank. Vielleicht sollte ich mir zuerst die Notiz auf dem Sofa ansehen.");
+	}
 });
 
 Trainingsplanoffen.addEventListener("click", function(event){ event.stopPropagation();
@@ -525,4 +826,128 @@ Trainingsplanoffen.addEventListener("click", function(event){ event.stopPropagat
 
 Startbrief.addEventListener("click", function(event){ event.stopPropagation();
 	Startbrief.style.display="none";
+});
+
+TürSchlafzimmer. addEventListener("click", function(){ if (localStorage.getItem ("TuerGeoeffnet") === "true") {ÜbergangStart.style.display="block";
+oben.style.height="50%"; unten.style.height="50%";setTimeout(function() { 
+	Raum1.style.display="none";
+	Raum2.style.display="block";
+	
+
+	oben.style.height="0%"; unten.style.height="0%";
+}, 2000);
+	}
+}); 
+
+TürWohnzimmer. addEventListener("click", function(){ if (Lager.includes("NTSchluessel")) {NTSchluessel.style.display="none"};
+oben.style.height="50%"; unten.style.height="50%";setTimeout(function() { 
+	Raum2.style.display="none";
+	Raum1.style.display="block";
+	
+
+	oben.style.height="0%"; unten.style.height="0%";
+}, 2000);
+	
+}); 
+
+Geschenk. addEventListener("click", function(event)
+{ localStorage.setItem ("Geschenk untersucht", "true");
+	ZeigeText("Ist das Geschenk für mich? Es lässt sich nicht öffnen, ich brauche eine Schere..."); 
+});
+
+
+Schere.addEventListener("click", function(event){ event.stopPropagation();PackeEin("Schere"); console.log(Lager.includes("Schere")); 
+	ZeigeText ("Jetzt kann ich das Geschenk öffnen, mal schauen was sich darin befindet.");Schere.style.display="none"; 
+});
+
+Bärtholomew.addEventListener("click", function(event){ event.stopPropagation();PackeEin("Bärtholomew"); 
+	console.log(Lager.includes("Bärtholomew")); 
+    Bärtholomew.style.display="none"; 
+});
+
+Spiegel.addEventListener("click", function(event) {
+	event.stopPropagation();
+
+	if (localStorage.getItem("GeschenkGeöffnet") === "true") {
+		Textbox.style.display = "none";
+		if (ZeigeSpiegelFinale()) {
+			SpiegelansichtBild.src="assets/FesteGegenstaende/Spiegel_Ansicht_ohne_Zettel.png";
+			SpiegelReflexionAnsicht.style.display="block";
+			SpiegelAbschlussText.style.display="block";
+		} else {
+			SpiegelansichtBild.src="assets/FesteGegenstaende/Spiegel_Ansicht.png";
+			SpiegelReflexionAnsicht.style.display="none";
+			SpiegelAbschlussText.style.display="none";
+		}
+		Spiegelansicht.style.display = "block";
+	} else {
+		ZeigeText("Das ist ein schöner Spiegel, lass mich kurz meine Frisur richten.");
+	}
+});
+
+Spiegelansicht.addEventListener("click", function(event) {
+	event.stopPropagation();
+	Spiegelansicht.style.display = "none";
+	SpiegelReflexionAnsicht.style.display="none";
+});
+
+Adventskranz.addEventListener("click", function(event) {
+	event.stopPropagation();
+	ZeigeText("Ein Adventskranz, aber darauf fehlt was");
+});
+
+AdventskranzZettel.addEventListener("click", function(event) {
+	event.stopPropagation();
+	localStorage.setItem("AdventskranzZettelGelesen", "true");
+	Textbox.style.display = "none";
+	AdventskranzAnsicht.style.display = "block";
+});
+
+AdventskranzAnsicht.addEventListener("click", function(event) {
+	event.stopPropagation();
+	AdventskranzAnsicht.style.display = "none";
+});
+
+Kerzenhinweis.addEventListener("click", function(event) {
+	event.stopPropagation();
+	if (!Lager.includes("Kerzenhinweis")) {
+		PackeEin("Kerzenhinweis");
+		Kerzenhinweis.style.display = "none";
+		ZeigeText("Das Blatt sieht fast so aus als würde nichts draufstehen, aber ganz leer scheint es nicht zu sein. Es riecht nach Zitrone, vielleicht gibt es einen Weg die Schrift sichtbar zu machen...");
+	}
+});
+
+KerzeSammeln.addEventListener("click", function(event) {
+	event.stopPropagation();
+	if (!Lager.includes("Kerze")) {
+		PackeEin("Kerze");
+		KerzeSammeln.style.display="none";
+		SchTFenster.style.backgroundImage='url("assets/FesteGegenstaende/Schreibtisch_Ansicht_ohne_Kerze.png")';
+		ZeigeText("Der Kerzenständer ist noch warm. Ich nehme ihn mit.");
+	}
+});
+
+Trainingsnotiz.addEventListener("click", function(event) {
+	event.stopPropagation();
+	if (localStorage.getItem("Lakritz_FigurPlatziert") === "true") {return;}
+	localStorage.setItem("TrainingsnotizGelesen", "true");
+	Textbox.style.display="none";
+	TrainingsnotizAnsicht.style.display="block";
+});
+
+TrainingsnotizAnsicht.addEventListener("click", function(event) {
+	event.stopPropagation();
+	TrainingsnotizAnsicht.style.display="none";
+});
+
+Mathehinweis.addEventListener("click", function(event) {
+	event.stopPropagation();
+	localStorage.setItem("MathehinweisGelesen", "true");
+	Textbox.style.display="none";
+	MathehinweisAnsicht.style.display="block";
+});
+
+MathehinweisAnsicht.addEventListener("click", function(event) {
+	event.stopPropagation();
+	MathehinweisAnsicht.style.display="none";
 });
