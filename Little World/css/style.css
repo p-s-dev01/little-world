@@ -8,17 +8,24 @@ h1 {color: #d90429; font-size: clamp(50px, 11vw, 80px); text-align: center; font
 
 p {color: #00b4d8; font-size: 20px;text-align: center;border: 3px solid #03045e;padding: 10px; margin-left: 15%; margin-right: 15%;} 
 
-body{background-color: #010012;font-family: VT323;}
+body{background-color: #010012;font-family: VT323; user-select: none; -webkit-user-select: none;}
 
 button {color: #03045e; background-color: #9b0000; font-family: VT323;border-color: #d90429; font-size: 40px; font-weight: 800; display: block; margin-left: auto; margin-right: auto; margin-top: 5%; padding: 2px 3px;}
 
 #Startbildschirm {aspect-ratio: 16 / 9; position: fixed; top: 50%; left: 50%; width: min(100vw, 177.78dvh); height: auto; max-height: 100dvh;transform: translate(-50%, -50%);display: flex; flex-direction: column; align-items: center;justify-content: center;}
 
-#ÜbergangStart { position: fixed;top: 0; left: 0;width: 100%; height: 100%; pointer-events: none; }
+#ÜbergangStart { position: fixed;top: 0; left: 0;width: 100%; height: 100%; pointer-events: none; z-index: 13;}
 
-#oben {position:absolute; top: 0; left: 0; width: 100%; height: 0;background-color: #270042; transition: height 2s steps(10);}
+#oben {position:absolute; top: 0; left: 0; width: 100%; height: 0;background-color: #270042; transition: height 2s steps(10); z-index: 13;}
 
-#unten {position: absolute; bottom: 0; left: 0; width: 100%; height: 0; background-color: #270042; transition: height 2s steps(10)}
+#unten {position: absolute; bottom: 0; left: 0; width: 100%; height: 0; background-color: #270042; transition: height 2s steps(10); z-index: 13;}
+
+#Räume { aspect-ratio: 16 / 9; position: fixed; top: 50%; left: 50%; width: min(100vw, 177.78dvh); height: auto; max-height: 100dvh; display: none; transform: translate(-50%, -50%);
+background-size: 100% 100%;
+background-repeat: no-repeat;}
+
+body.gegenstand-platzieren #Raum1,
+body.gegenstand-platzieren #Raum2 {z-index: 30;}
 
 #Raum1 { aspect-ratio: 16 / 9; position: fixed; top: 50%; left: 50%; width: min(100vw, 177.78dvh); height: auto; max-height: 100dvh; display: none; background-color: #302018;transform: translate(-50%, -50%); background-image: url("../assets/Boden/Boden_Schlafzimmer.svg");
 background-size: 100% 100%;
@@ -27,6 +34,8 @@ background-repeat: no-repeat;}
 #Bett {width: 17%; height: 50%; position: absolute; bottom: 0; right: 15%;background-image: url("../assets/FesteGegenstaende/Bett.svg");background-size: 100% 100%;
 background-repeat: no-repeat;}
 
+#BärtholomewPlatziert {position:absolute; right:19%; bottom:10%; width:7%; height:11.5%; display:none; object-fit:contain; object-position:center bottom; transform:rotate(180deg); image-rendering:pixelated; z-index:5;}
+ 
 #Textbox { position: absolute; bottom: 5%; background-color: rgba(26, 16, 30, 0.70); width: 75%; height: 10%; left: 10%; box-shadow: 0px 0px 0px 2px #6E527C, 0px 0px 0px 4px #34273F; display: none; color: #E8E2F0; font-size: clamp(16px, 3vw, 28px); padding: 3%; margin-left: auto; margin-right: auto; overflow-y: auto; z-index: 11;}
 
 #Nachttisch {width: 15%; height: 20%; position: absolute; bottom: 0; right: 0%; background-image: url("../assets/FesteGegenstaende/Nachttisch.svg");background-size: 100% 100%;
@@ -87,6 +96,8 @@ background-repeat: no-repeat;}
 
 #SchTFenster {position: absolute;top: 15%; left: 15%;width: 70%; height: 70%; background-color: #493328; display: none;z-index: 10; box-shadow: 0px 0px 0px 5px #211610, 0px 0px 0px 9px #39271E; background-image: url(../assets/FesteGegenstaende/Schreibtisch_Ansicht.png); background-size: 100% 100%;
 }
+
+#KerzeSammeln {position: absolute; top: 5%; left: 5%; width: 10%; height: 32%; z-index: 13; cursor: pointer;}
 
 #Pinnwand {position: absolute;top: 5%; left: 19%;width: 13%; height: 20%; background-image: url("../assets/FesteGegenstaende/Pinnwand.svg"); background-size: 100% 100%;
 }
@@ -196,3 +207,86 @@ display: none; z-index: 13; background-size: 100% 100%;
 
 #Startbrief {position: absolute; top: 10%; left: 32.5%; width: 35%; height: 80%;
 z-index: 12; object-fit: contain; display: none;}
+
+#TürSchlafzimmer {position: absolute;top: 0%; right: 8.5%;width: 18%; height: 40%; background-image: url("../assets/FesteGegenstaende/Schlafzimmertuer.png");background-size: 100% 100%;
+}
+
+#Raum2 {aspect-ratio: 16 / 9; position: fixed; top: 50%; left: 50%; width: min(100vw, 177.78dvh); height: auto; max-height: 100dvh; display: none; background-color: #302018;transform: translate(-50%, -50%); background-image: url("../assets/Boden/Wohnzimmer.png");
+background-size: 100% 100%;
+background-repeat: no-repeat;}
+
+#TürWohnzimmer {position: absolute;bottom: 0%; right: 45%;width: 10%; height: 10%; background-size: 100% 100%;
+}
+
+#Weihnachtsbaum {position: absolute;top: 4.5%; left: 39.5%; width: 25%; height: 60%; cursor: pointer; object-fit: contain;
+	 z-index: 12; background-image: url("../assets/FesteGegenstaende/Weihnachtsbaum.png"); background-size: 100% 100%;
+}
+
+#Geschenk {position: absolute; top: 55.5%; left: 46.5%; width: 5.5%; height: 7%; z-index: 14;}
+
+#DeckeSofaZiel {position:absolute; top:43.5%; left:1%; width:8%; height:8%; z-index:13; cursor:default;}
+#LakritzPlatziert {position:absolute; top:42.5%; left:2.5%; width:7.2%; height:7.2%; display:none; object-fit:contain; image-rendering:pixelated; z-index:14; pointer-events:none;}
+#SpiegelReflexionRaum {position:absolute; top:11%; left:18%; width:8.5%; height:17.5%; display:none; object-fit:contain; image-rendering:pixelated; opacity:0; transition:opacity 1.8s steps(6); z-index:16; pointer-events:none;}
+
+#Schere {position: absolute;top: 30%; left: 30%; width: 40%; height: 40%; cursor: pointer; object-fit: contain; display: none;
+}
+
+#Bärtholomew {position:absolute; top: 35%; left: 33%; width: 25%; height: 30%; cursor: pointer; object-fit: contain; 
+display: none; z-index: 13; background-size: 100% 100%;}
+
+#Spiegel {position: absolute; top: 9%; left: 16%; width: 12%; height: 23%; z-index: 14; cursor: pointer;}
+
+#Spiegelzettel {position: absolute; top: 15%; left: 20%; width: 4%; height: 8%; display: none; z-index: 15;
+pointer-events: none; transform: rotate(-5deg); object-fit: contain; image-rendering: pixelated;
+}
+
+#Spiegelansicht {position: absolute; top: 15%; left: 15%; width: 70%; height: 70%; display: none;
+  z-index: 20; overflow: hidden; box-shadow: 0 0 0 5px #211610, 0 0 0 9px #39271e; cursor: pointer;
+}
+
+#Spiegelansicht img {display: block; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated;
+}
+
+#Spiegelansicht #WeißeRosePlatziert {position:absolute; left:68%; top:58%; width:11%; height:28%; display:none; object-fit:contain; image-rendering:pixelated; z-index:2; pointer-events:none;}
+#Spiegelansicht #SpiegelReflexionAnsicht {position:absolute; left:31%; top:13%; width:38%; height:68%; display:none; object-fit:contain; image-rendering:pixelated; opacity:.78; pointer-events:none;}
+#SpiegelAbschlussText {position:absolute; left:17%; bottom:5%; width:66%; min-height:14%; display:none; box-sizing:border-box; padding:1.2% 2%; background:rgba(35,18,26,.9); border:2px solid #c18a48; color:#f1dfbd; font-family:'VT323',monospace; text-align:center; font-size:clamp(16px,2vw,26px); line-height:1.12; z-index:4;}
+
+#Adventskranz {
+  position: absolute; top: 42%; left: 11%; width: 18%; height: 14%;
+  object-fit: fill; image-rendering: pixelated; z-index: 12; cursor: pointer;
+}
+
+#AdventskranzZettel {
+  position: absolute; top: 51.5%; left: 18.2%; width: 4%; height: 3.5%;
+  z-index: 14; cursor: pointer;
+}
+
+#AdventskranzAnsicht {
+  position: absolute; top: 15%; left: 15%; width: 70%; height: 70%; display: none;
+  z-index: 20; overflow: hidden; box-shadow: 0 0 0 5px #211610, 0 0 0 9px #39271e; cursor: pointer;
+}
+
+#AdventskranzAnsicht img {
+  display: block; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated;
+}
+
+#Kerzenhinweis {
+  position: absolute; top: 48%; left: 21%; width: 5%; height: 7%;
+  display: none; object-fit: contain; image-rendering: pixelated; z-index: 13; cursor: pointer;
+}
+
+#Trainingsnotiz {position: absolute; top: 43%; left: 5%; width: 4.3%; height: 5.1%; display: none; object-fit: contain; image-rendering: pixelated; z-index: 13; cursor: pointer;}
+
+#TrainingsnotizAnsicht {position: absolute; top: 15%; left: 15%; width: 70%; height: 70%; display: none; z-index: 20; overflow: hidden; box-shadow: 0 0 0 5px #211610, 0 0 0 9px #39271e; background-image: url("../assets/FesteGegenstaende/Trainingsnotiz_Ansicht.png"); background-size: 100% 100%; image-rendering: pixelated; cursor: pointer;}
+
+#TrainingsnotizText {position: absolute; top: 29%; left: 22%; width: 56%; height: 42%; display: flex; flex-direction: column; justify-content: center; gap: 8%; font-family: "VT323", monospace; font-size: clamp(20px, 3vw, 36px); line-height: 1.25; color: #31190f; text-align: center;}
+
+#TrainingsnotizText p {margin: 0; border: 0; padding: 0; color: inherit; font-size: inherit;}
+
+#Mathehinweis {position: absolute; top: 33.5%; left: 83.5%; width: 8%; height: 3.8%; display: none; object-fit: contain; image-rendering: pixelated; z-index: 13; cursor: pointer;}
+
+#MathehinweisAnsicht {position: absolute; top: 15%; left: 15%; width: 70%; height: 70%; display: none; z-index: 20; overflow: hidden; box-shadow: 0 0 0 5px #211610, 0 0 0 9px #39271e; background-image: url("../assets/FesteGegenstaende/Mathehinweis_Ansicht.png"); background-size: 100% 100%; image-rendering: pixelated; cursor: pointer;}
+
+#MathehinweisText {position: absolute; top: 38%; left: 23%; width: 54%; height: 26%; display: flex; align-items: center; justify-content: center; font-family: "VT323", monospace; font-size: clamp(20px, 3vw, 36px); line-height: 1.25; color: #31190f; text-align: center;}
+
+#MathehinweisText p {margin: 0; border: 0; padding: 0; color: inherit; font-size: inherit;}

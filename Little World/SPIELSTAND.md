@@ -257,3 +257,7 @@ Weitere spätere Arbeiten sind Sammelbuch, vollständigeres Speichern des Spielf
 Zeitungsartikel, Flyer, Nachttischbrief und Einkaufsliste sind die vier anklickbaren Codehinweise. Wirtschaftsinformatik-Notizen und Trainingsplan sind anklickbare falsche Fährten. Der Code lässt sich eingeben, ohne die Fundstücke vorher eingesammelt zu haben; ohne ihre Inhalte ist er nicht sinnvoll herleitbar. Schreibtischansicht und Rosen-Interaktion sind eingebunden. Als wichtigster offener Fehler gilt aktuell die Inventar-Wiederherstellung, die Stift und Stofftier bei einem frischen Spielstand fälschlich ausblendet. Das neue Lager-Button-Symbol ist erstellt, aber noch nicht eingebunden.
 
 Die Nutzerin programmiert selbst und möchte in kleinen Schritten angeleitet werden, statt ungefragt vollständigen Code zu erhalten. Grafiken kann Codex erstellen.
+
+## Ergänzende Planung: Weihnachtserweiterung
+
+Am 20.12.2026 wurde die beschlossene Planung für Wohnzimmer, vier neue Teilrätsel, das Geheimfach mit Schere, das Geschenk, das Platzierungsrätsel und das offene Spiegel-Finale in [`WEIHNACHTSERWEITERUNG_PLANUNG.md`](WEIHNACHTSERWEITERUNG_PLANUNG.md) ergänzt. Diese Inhalte sind geplant und noch nicht implementiert. Die Planung hält offene Entscheidungen und kleine aufeinander aufbauende Entwicklungsschritte fest.
